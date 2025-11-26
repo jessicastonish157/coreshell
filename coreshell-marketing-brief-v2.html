@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coreshell Strategic Marketing Brief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        /* Spacing System - 8px Grid */
+        :root {
+            --sp-8: 8px;
+            --sp-16: 16px;
+            --sp-24: 24px;
+            --sp-32: 32px;
+            --sp-40: 40px;
+            --sp-48: 48px;
+            --sp-56: 56px;
+            --sp-64: 64px;
+            --sp-80: 80px;
+            --sp-96: 96px;
+            --sp-120: 120px;
+            --accent: #8cfff4;
+            --dark: #092c3f;
+            --text-dark: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            padding: var(--sp-48);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(140, 255, 244, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(9, 44, 63, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .logo-hero {
+            width: 240px;
+            height: auto;
+            margin: 0 auto var(--sp-48) auto;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 300;
+            color: var(--dark);
+            margin-bottom: var(--sp-24);
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            font-weight: 300;
+            margin-bottom: var(--sp-80);
+            line-height: 1.6;
+        }
+
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--sp-16);
+            color: #000;
+            font-size: 14px;
+            font-weight: 300;
+            animation: bounce 2s infinite;
+            transition: color 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            color: #666;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-primary:hover {
+            background: #0a1f2e;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--sp-40);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--sp-24);
+            }
+        }
+
+        section {
+            padding: var(--sp-80) var(--sp-40);
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: var(--sp-64) var(--sp-24);
+            }
+        }
+
+        .full-width-image {
+            width: 100vw;
+            height: auto;
+            margin: 0 calc(-50vw + 50%);
+            display: block;
+            object-fit: cover;
+            max-height: 500px;
+        }
+
+        /* Typography */
+        h2 {
+            font-size: 40px;
+            font-weight: 300;
+            color: var(--dark);
+            margin-bottom: var(--sp-32);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--dark);
+            margin-bottom: var(--sp-24);
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--dark);
+            margin-bottom: var(--sp-12);
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: var(--sp-16);
+            max-width: 700px;
+            font-weight: 300;
+        }
+
+        /* Centered Text Sections */
+        .centered-section {
+            text-align: center;
+        }
+
+        .centered-section h2 {
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 800px;
+        }
+
+        .centered-section p {
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 700px;
+        }
+
+        /* Two Column Layouts */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--sp-80);
+            align-items: center;
+            margin: var(--sp-64) 0;
+        }
+
+        .two-column.reverse {
+            direction: rtl;
+        }
+
+        .two-column.reverse > * {
+            direction: ltr;
+        }
+
+        .two-column-text {
+            padding: var(--sp-40) 0;
+        }
+
+        .two-column-text h3 {
+            margin-top: 0;
+            font-weight: 300;
+        }
+
+        .two-column-text p {
+            margin-bottom: var(--sp-24);
+        }
+
+        .two-column-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+
+        @media (max-width: 768px) {
+            .two-column,
+            .two-column.reverse {
+                grid-template-columns: 1fr;
+                gap: var(--sp-48);
+                direction: ltr;
+            }
+
+            .two-column.reverse > * {
+                direction: ltr;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            h3 {
+                font-size: 24px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        /* Accent Background */
+        .bg-light {
+            background: #f9f9f9;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: var(--sp-32);
+            margin-bottom: var(--sp-24);
+        }
+
+        li {
+            margin-bottom: var(--sp-12);
+            color: var(--text-dark);
+            font-weight: 300;
+        }
+
+        /* Cards */
+        .card {
+            background: #f9f9f9;
+            padding: var(--sp-32);
+            border-left: 3px solid var(--accent);
+            border-radius: 0;
+            margin-bottom: var(--sp-32);
+        }
+
+        .card h4 {
+            margin-top: 0;
+            margin-bottom: var(--sp-16);
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .card p {
+            margin-bottom: 0;
+            font-size: 15px;
+        }
+
+        /* Grid Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--sp-32);
+            margin: var(--sp-48) 0;
+        }
+
+        .card-item {
+            background: #f9f9f9;
+            padding: var(--sp-32);
+            border-left: 3px solid var(--accent);
+        }
+
+        .card-item h4 {
+            margin-top: 0;
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .card-item p {
+            font-size: 15px;
+        }
+
+        /* Quote */
+        .quote {
+            font-size: 22px;
+            font-style: italic;
+            color: var(--text-dark);
+            margin: var(--sp-64) auto;
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 750px;
+            text-align: center;
+        }
+
+        /* Callout Box */
+        .callout {
+            background: #f9f9f9;
+            border-left: 4px solid var(--accent);
+            padding: var(--sp-40);
+            margin: var(--sp-64) 0;
+            border-radius: 0;
+        }
+
+        .callout h4 {
+            margin-top: 0;
+            color: var(--dark);
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .callout p {
+            margin-bottom: 0;
+            font-size: 15px;
+        }
+
+        /* Personal Message Section */
+        .personal-message {
+            background: #f9f9f9;
+            padding: var(--sp-64);
+            margin: var(--sp-80) 0;
+            text-align: center;
+            border-radius: 0;
+        }
+
+        .personal-message p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: var(--sp-16);
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .personal-message .signature {
+            font-weight: 400;
+            margin-top: var(--sp-40);
+            font-size: 18px;
+        }
+
+        /* SWOT Grid - Refined */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--sp-48);
+            margin: var(--sp-64) 0;
+        }
+
+        .swot-box {
+            padding: var(--sp-48);
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .swot-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .swot-box:hover::before {
+            background: var(--accent);
+        }
+
+        .swot-box h4 {
+            color: var(--dark);
+            margin-top: 0;
+            margin-bottom: var(--sp-24);
+            text-transform: capitalize;
+        }
+
+        .swot-box ul {
+            margin-left: 0;
+            list-style-position: inside;
+        }
+
+        .swot-box li {
+            margin-bottom: var(--sp-12);
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .swot-box li::before {
+            content: '';
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* What's Working / Opportunities Split */
+        .insight-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--sp-48);
+            margin: var(--sp-64) 0;
+        }
+
+        .insight-column {
+            background: #f9f9f9;
+            padding: var(--sp-40);
+            border-radius: 0;
+        }
+
+        .insight-column h4 {
+            font-size: 18px;
+            margin-bottom: var(--sp-24);
+            padding-bottom: var(--sp-16);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .insight-column ul {
+            margin-left: 0;
+            list-style: none;
+        }
+
+        .insight-column li {
+            margin-bottom: var(--sp-16);
+            padding-left: var(--sp-24);
+            position: relative;
+            font-size: 15px;
+        }
+
+        .insight-column li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #000;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .insight-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--sp-48) 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f9f9f9;
+            padding: var(--sp-16);
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent);
+            color: var(--dark);
+        }
+
+        td {
+            padding: var(--sp-16);
+            border-bottom: 1px solid #e5e5e5;
+            color: var(--text-dark);
+            font-weight: 300;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: white;
+            padding: var(--sp-48) var(--sp-40);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        footer .container {
+            text-align: center;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        footer p {
+            color: #aaa;
+            margin-bottom: var(--sp-8);
+            font-weight: 300;
+            text-align: center;
+            max-width: 100%;
+        }
+
+        footer strong {
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--sp-32);
+            margin: var(--sp-64) 0;
+        }
+
+        .testimonial {
+            background: white;
+            border-left: 3px solid var(--accent);
+            padding: var(--sp-32);
+            border-radius: 0;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: var(--sp-16);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .testimonial-title {
+            font-size: 13px;
+            color: #666;
+            font-weight: 300;
+            margin-top: var(--sp-8);
+        }
+
+        /* Accent divider */
+        .accent-divider {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <svg class="logo-hero" viewBox="0 0 165 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M53.3812 15.6278C51.9386 20.3132 48.0045 23.2611 42.6265 23.2611C35.9044 23.2611 31.3467 18.5438 31.3467 11.6306C31.3467 4.71735 35.9044 0 42.6265 0C48.0032 0 51.9386 2.94788 53.348 7.63329L47.7745 8.38654C46.889 6.06043 45.0861 4.65223 42.6265 4.65223C39.2494 4.65223 36.9546 7.46986 36.9546 11.6306C36.9546 15.7913 39.2494 18.6089 42.6265 18.6089C45.0849 18.6089 46.9222 17.2007 47.8065 14.8414L53.38 15.6278H53.3812Z" fill="#092C3F"/>
+                <path d="M54.1733 14.9066V14.6436C54.1733 9.4999 58.1406 6.29028 62.8619 6.29028C67.5831 6.29028 71.5505 9.50113 71.5505 14.6436V14.9066C71.5505 20.1155 67.5831 23.26 62.8619 23.26C58.1406 23.26 54.1733 20.1155 54.1733 14.9066ZM66.5673 14.9066V14.6436C66.5673 12.0558 64.8616 10.4829 62.8619 10.4829C60.8622 10.4829 59.1565 12.0558 59.1565 14.6436V14.9066C59.1565 17.5276 60.861 19.0673 62.8619 19.0673C64.8628 19.0673 66.5673 17.5276 66.5673 14.9066Z" fill="#092C3F"/>
+                <path d="M72.9956 6.61823H77.9148V9.59929C79.0291 7.63321 80.8 6.25696 83.4232 6.29014H83.4564V11.0407H83.4232C80.0129 11.0738 78.1768 12.6135 77.9148 15.7261V22.9342H72.9956V6.61823Z" fill="#092C3F"/>
+                <path d="M92.3724 23.26C87.618 23.26 83.9125 20.1155 83.9125 14.9066V14.6436C83.9125 9.4999 87.5847 6.29028 92.274 6.29028C96.9633 6.29028 100.602 9.50113 100.602 14.6436V16.1833H88.897C89.2905 18.1162 90.5363 19.1644 92.4056 19.1644C93.6846 19.1644 94.5701 18.6397 95.1924 17.6247L100.307 18.346C99.0281 21.3603 96.0114 23.26 92.3724 23.26ZM88.8638 13.104H95.6843C95.3239 11.2042 94.1433 10.2212 92.274 10.2212C90.4047 10.2212 89.2241 11.2042 88.8638 13.104Z" fill="#092C3F"/>
+                <path d="M108.57 19.6891C109.718 19.6891 110.833 19.2627 110.833 18.2477C110.833 17.6247 110.406 17.1012 109.39 16.9366L106.505 16.4782C103.423 15.9867 101.686 14.2504 101.686 11.6294C101.686 8.35344 104.341 6.28906 108.538 6.28906C112.145 6.28906 114.735 8.05853 115.424 11.0715L110.636 11.5631C110.439 10.6783 109.718 9.8919 108.341 9.8919C107.259 9.8919 106.44 10.3834 106.44 11.235C106.44 11.8567 106.867 12.3163 107.916 12.4797L110.966 12.9381C114.048 13.3964 115.687 15.1008 115.687 17.7869C115.687 21.1944 112.999 23.2575 108.571 23.2575C104.44 23.2575 101.981 21.2914 101.292 18.2453L105.948 17.7537C106.145 18.7687 106.899 19.6866 108.571 19.6866L108.57 19.6891Z" fill="#092C3F"/>
+                <path d="M127.108 6.29021C129.731 6.29021 132.847 7.66647 132.847 12.2855V22.933H127.929V13.6618C127.929 11.6637 127.043 10.4841 125.24 10.4841C123.339 10.4841 122.06 11.794 122.06 13.9235V22.933H117.141V0H122.06V9.04149C123.174 7.24007 124.912 6.29021 127.11 6.29021H127.108Z" fill="#092C3F"/>
+                <path d="M142.927 23.26C138.173 23.26 134.467 20.1155 134.467 14.9066V14.6436C134.467 9.4999 138.14 6.29028 142.828 6.29028C147.516 6.29028 151.156 9.50113 151.156 14.6436V16.1833H139.451C139.844 18.1162 141.09 19.1644 142.959 19.1644C144.238 19.1644 145.124 18.6397 145.746 17.6247L150.861 18.346C149.582 21.3603 146.565 23.26 142.926 23.26H142.927ZM139.419 13.104H146.239C145.879 11.2042 144.698 10.2212 142.829 10.2212C140.96 10.2212 139.779 11.2042 139.419 13.104Z" fill="#092C3F"/>
+                <path d="M157.821 22.933H152.902V0H157.821V22.933Z" fill="#092C3F"/>
+                <path d="M165 22.933H160.081V0H165V22.933Z" fill="#092C3F"/>
+                <path d="M20.389 22.933H11.4114C5.11847 22.933 0 17.8188 0 11.531C0 5.24328 5.1775 0 11.5405 0H24.9836V4.49125H11.5405C7.65557 4.49125 4.49496 7.64926 4.49496 11.531C4.49496 15.4128 7.59777 18.4406 11.4102 18.4406H20.3878C20.8195 18.4406 21.1712 18.0891 21.1712 17.6578V17.5718C21.1712 17.1405 20.8195 16.7891 20.3878 16.7891H11.5565C8.64556 16.7891 6.27818 14.4236 6.27818 11.5151V11.3307C6.27818 8.42218 8.64679 6.05674 11.5565 6.05674H25.1472V10.548H11.5565C11.1249 10.548 10.7731 10.8994 10.7731 11.3307V11.5151C10.7731 11.9464 11.1249 12.2978 11.5565 12.2978H20.3878C23.2987 12.2978 25.6661 14.6632 25.6661 17.5718V17.6578C25.6661 20.5664 23.2987 22.9318 20.3878 22.9318L20.389 22.933Z" fill="#092C3F"/>
+            </svg>
+            <h1>Coreshell marketing<br>strategy 2026</h1>
+            <p style="max-width: 600px; margin-left: auto; margin-right: auto;">Great technology needs a story people believe in.<br>Here's how I'd build yours.</p>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 14L5 9M10 14L15 9M10 2V12" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL WIDTH IMAGE -->
+    <img src="images/imgi_56_642c8061f95193ea23fad3ee_about-cta-bg.jpg" alt="Coreshell vision" class="full-width-image">
+
+    <!-- ABOUT THIS BRIEF -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="centered-section">
+                <h2>About this brief</h2>
+            </div>
+            <p style="margin: var(--sp-40) auto; font-size: 17px; max-width: 750px; text-align: center;">This brief is designed to give you a taste of what it's like to work with me. You'll see how I think about marketing for technical companies, the frameworks I use, and the opportunities I see for Coreshell to grow faster and stronger.</p>
+            <p style="margin: 0 auto; font-size: 17px; max-width: 750px; text-align: center;">I believe great technology deserves a story that makes people believe in it, not just understand it. What follows is my analysis of your current position and a strategic roadmap for the next 12 months.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section>
+        <div class="container">
+            <div class="centered-section">
+                <h2>About me</h2>
+                <p style="margin: var(--sp-40) auto 0; font-size: 17px; max-width: 750px; text-align: center;">I've spent 12 years building revenue engines for technical B2B companies, with proven success in the battery sector. I move naturally between brand strategy and hands-on execution—from defining positioning to building campaigns that drive pipeline.</p>
+                <p style="margin: var(--sp-40) auto 0; font-size: 17px; max-width: 750px; text-align: center;">Most recently, I led marketing for Voltaiq and drove $9.2M in new enterprise software deals through integrated campaigns and cross-functional collaboration with product, sales, and customer success teams.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: WHAT IS CORESHELL -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="centered-section">
+                <p style="margin-bottom: var(--sp-16); font-size: 13px; color: #999; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">Core positioning</p>
+                <h2>What is Coreshell?</h2>
+            </div>
+
+            <p class="quote" style="margin-bottom: var(--sp-24);">Coreshell manufactures the world's lowest-cost, highest-performance silicon anodes for electric vehicle batteries using domestically-sourced metallurgical silicon.</p>
+
+            <div class="two-column">
+                <div class="two-column-text">
+                    <h3>The breakthrough</h3>
+                    <p>Coreshell solved a 15-year engineering problem: how to use metallurgical-grade silicon as a practical anode in commercial battery cells.</p>
+                    <p>A proprietary coating technology prevents silicon degradation during charging cycles, enabling manufacturers to produce EVs with 30% more capacity at 25% lower cost.</p>
+                </div>
+                <div class="two-column-image">
+                    <img src="images/visual element1.jpg" alt="Coreshell technology visualization" style="width: 100%; height: auto; border-radius: 0;">
+                </div>
+            </div>
+
+            <div class="centered-section" style="margin-top: var(--sp-48);">
+                <h3 style="font-size: 24px; margin-bottom: var(--sp-24);">Why this matters to our audience</h3>
+                <p style="max-width: 700px; margin: 0 auto; color: #333; font-size: 15px;">Silicon stores 10x more energy than graphite but has been too expensive to scale. Coreshell's solution uses unprocessed metallurgical silicon paired with proprietary coating chemistry—making it economical, abundant, and globally produced at scale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL WIDTH IMAGE -->
+    <img src="images/first section full width.jpg" alt="Silicon crystal structure" class="full-width-image">
+
+    <!-- SECTION 2: STRATEGIC NARRATIVE -->
+    <section>
+        <div class="container">
+            <div class="centered-section">
+                <h2>Strategic Narrative</h2>
+                <p style="margin-bottom: var(--sp-64);">The strategic narrative is a core GTM driver that aligns teams across marketing, sales, customer success, and product. It's one of the first things I refine with founders when joining a company. Andy Raskin's 5-part framework is a proven approach: name the shift in the market, identify winners and losers, paint the promised land, introduce your solution as the magic gift that unlocks it, and provide proof that it works. This framework answers the question every buyer unconsciously asks: "Why does this matter to me, and why now?" and transforms marketing from feature lists into a coherent narrative that drives pipeline.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card-item">
+                    <h4>1. The shift</h4>
+                    <p>The EV market is hitting a wall: batteries are too expensive for mass adoption, and the supply chains to make them cheaper are broken. The world is electrifying, but not fast enough. Not affordably enough.</p>
+                </div>
+                <div class="card-item">
+                    <h4>2. Winners and losers</h4>
+                    <p>Automakers who crack the battery-cost problem will own the market. Those who don't will be left behind. The same is true for battery makers, governments, and investors betting on the future of mobility.</p>
+                </div>
+                <div class="card-item">
+                    <h4>3. The promised land</h4>
+                    <p>Imagine EVs with the range, performance, and price that make gasoline cars obsolete. Not in 10 years. Now. That future exists—if the battery problem gets solved.</p>
+                </div>
+                <div class="card-item">
+                    <h4>4. The magic gift</h4>
+                    <p>Coreshell's coating technology is the ingredient that unlocks it. Metallurgical silicon—cheap, abundant, naturally occurring—finally works in commercial batteries. Everything changes.</p>
+                </div>
+                <div class="card-item">
+                    <h4>5. Proof</h4>
+                    <p>60 Ah cells delivering 30% more capacity, 25% lower cost. Ferroglobe as supply partner. Government backing. A Tesla co-founder as advisor. The proof is already happening.</p>
+                </div>
+            </div>
+
+            <div class="accent-divider"></div>
+
+            <div class="insight-split">
+                <div class="insight-column">
+                    <h4>What's working</h4>
+                    <ul>
+                        <li>The narrative aligns incentives across all stakeholders—climate advocates, cost-conscious manufacturers, national security leaders, investors</li>
+                        <li>The problem is obvious, the solution is simple, and the evidence is quantified</li>
+                        <li>Strong credibility anchors: Tesla co-founder advisor, Ultium and LG Energy Solution veterans, government backing, 20+ major media placements</li>
+                        <li>Patent protection on coating technology, Ferroglobe partnership, first-mover advantage in commercial MG-Si deployment</li>
+                    </ul>
+                </div>
+                <div class="insight-column">
+                    <h4>Opportunities</h4>
+                    <ul>
+                        <li>Clearly define the strategic narrative and make it visible on the website—ensure every page reflects the shift, winners/losers, promised land, and proof</li>
+                        <li>Build the coalition story deeper—partner logos tell a powerful narrative, especially with Ferroglobe white papers and advisor articles</li>
+                        <li>Position Young-Duk Kim as the manufacturing voice across all channels—he brings credibility from Ultium and LG Energy Solution</li>
+                        <li>Announce the first customer immediately—this transforms "promising technology" into "proven in production" and validates the narrative</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL WIDTH IMAGE -->
+    <img src="images/second section full width.jpg" alt="Market opportunity" class="full-width-image">
+
+    <!-- SECTION 3: MESSAGING -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="centered-section">
+                <h2>Messaging</h2>
+            </div>
+
+            <div class="two-column reverse">
+                <div class="two-column-text">
+                    <h3>Core message</h3>
+                    <p>Coreshell delivers the lowest-cost, highest-performance silicon anodes at commercial scale, enabling the affordability and range that mass-market electrification requires.</p>
+                    <h4 style="margin-top: var(--sp-32); font-size: 16px;">How we communicate</h4>
+                    <ul style="margin-top: var(--sp-16);">
+                        <li>Promise: Electrification unleashed</li>
+                        <li>Difference: Silicon, simplified</li>
+                        <li>Proof: 30% more capacity, 25% lower cost</li>
+                        <li>Result: Affordable EVs, US independence</li>
+                    </ul>
+                </div>
+                <div class="two-column-image">
+                    <img src="images/visual element 2.jpg" alt="Positioning visualization" style="width: 100%; height: auto; border-radius: 0;">
+                </div>
+            </div>
+
+            <div class="accent-divider"></div>
+
+            <div class="insight-split">
+                <div class="insight-column">
+                    <h4>What's working</h4>
+                    <ul>
+                        <li>The value proposition is clear and quantified—30% capacity, 25% cost reduction speaks to every audience</li>
+                        <li>Multi-layered messaging appeals to climate advocates, cost-conscious manufacturers, national security leaders, investors</li>
+                        <li>The simplicity narrative ("Silicon, Simplified") positions Coreshell as the elegant alternative to competitors' complex approaches</li>
+                        <li>Domestic sourcing story resolves supply chain risk for OEMs and aligns with government priorities</li>
+                    </ul>
+                </div>
+                <div class="insight-column">
+                    <h4>Opportunities</h4>
+                    <ul>
+                        <li>Define the problem more explicitly—what Coreshell solves is "battery affordability lock." Name that problem and own it</li>
+                        <li>Build messaging around each target persona separately—OEM messaging differs from policy maker messaging</li>
+                        <li>Create campaign narratives specific to use cases: cost-focused messaging for price-sensitive OEMs, performance messaging for luxury EV makers</li>
+                        <li>Establish Jonathan Tan as the thought leader on coating solutions—position him as the expert, not just the CEO</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="centered-section" style="margin-top: var(--sp-96);">
+                <h3>Our audience at a glance</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-32); margin: var(--sp-48) 0;">
+                <div style="background: #f9f9f9; padding: var(--sp-32); border-left: 3px solid var(--accent);">
+                    <h4>OEM manufacturers</h4>
+                    <p style="font-size: 14px; margin-bottom: var(--sp-16); color: #666;">Need to produce affordable EVs with competitive range and cost</p>
+                    <p style="font-size: 14px; font-weight: 300;">30% more capacity, 25% lower cost. Vehicles that compete on price and exceed on range.</p>
+                </div>
+                <div style="background: #f9f9f9; padding: var(--sp-32); border-left: 3px solid var(--accent);">
+                    <h4>Battery makers</h4>
+                    <p style="font-size: 14px; margin-bottom: var(--sp-16); color: #666;">Must scale silicon anode production without major equipment changes</p>
+                    <p style="font-size: 14px; font-weight: 300;">Works with existing production lines. Lower complexity, faster scale, competitive advantage.</p>
+                </div>
+                <div style="background: #f9f9f9; padding: var(--sp-32); border-left: 3px solid var(--accent);">
+                    <h4>Policy makers</h4>
+                    <p style="font-size: 14px; margin-bottom: var(--sp-16); color: #666;">Want to reduce US dependency on foreign battery materials</p>
+                    <p style="font-size: 14px; font-weight: 300;">Solves the graphite concentration problem. Domestic partnerships and government backing.</p>
+                </div>
+                <div style="background: #f9f9f9; padding: var(--sp-32); border-left: 3px solid var(--accent);">
+                    <h4>Investors</h4>
+                    <p style="font-size: 14px; margin-bottom: var(--sp-16); color: #666;">Seek deep-tech companies solving critical infrastructure problems</p>
+                    <p style="font-size: 14px; font-weight: 300;">Clear path to production, defensible IP, large market, proven team, reduced execution risk.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL WIDTH IMAGE -->
+    <img src="images/imgi_53_642cfa7c6731c416e437e3e6_107819085-aerial-hyperlapse-modern-susta_H264HD1080-poster-00001.jpg" alt="Sustainable future" class="full-width-image">
+
+    <!-- SECTION 4: CONTENT STRATEGY -->
+    <section>
+        <div class="container">
+            <div class="centered-section">
+                <h2>Content Strategy</h2>
+                <p style="margin-bottom: var(--sp-64);">Building trust and educating the market<br>to grow brand visibility, recognition, and demand for our solution.</p>
+            </div>
+
+            <div class="callout" style="background: white; border: 1px solid #e0e0e0; border-left: 3px solid var(--accent);">
+                <p style="font-weight: 300; margin: 0; font-size: 16px; line-height: 1.8;"><strong>My approach:</strong> I work closely with subject matter experts to create content that builds trust while educating the market. No one wants to hear from a marketer—they want to learn from the people building the products. This content becomes the heart of brand and demand, distributed strategically across channels in different formats. For highly technical products, the goal is crystal clarity: help your audience understand what problem you solve and why your solution is the right choice.</p>
+            </div>
+
+            <div class="insight-split">
+                <div class="insight-column">
+                    <h4>What's working</h4>
+                    <ul>
+                        <li>Strong media presence across 20+ publications—proven ability to earn coverage and tell the story well</li>
+                        <li>Ferroglobe partnership provides co-marketing opportunity and dual credibility</li>
+                        <li>Tesla co-founder advisor and engineering team are credibility assets</li>
+                        <li>Subject matter experts (Jonathan Tan, Roger Basu, Young-Duk Kim) are available and willing to be the face of the company</li>
+                    </ul>
+                </div>
+                <div class="insight-column">
+                    <h4>Opportunities</h4>
+                    <ul>
+                        <li>Build a video-first content strategy centered on education and trust-building—our technical audience prefers video for complex concepts</li>
+                        <li>Establish Jonathan Tan as the leading voice in coating solutions across LinkedIn, podcasts, and industry channels</li>
+                        <li>Create a consistent content engine: technical explainers, customer stories, and thought leadership that position our team as trusted guides in battery technology</li>
+                        <li>Leverage AI tools like Spiral by Every to scale subject matter expert content while maintaining authenticity, maximizing frequency and distribution</li>
+                        <li>Education-focused content that clearly defines the problems we solve and how our solution uniquely addresses them for different audiences</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: var(--sp-64);">Content IP Framework: The Silicon Question</h3>
+            <p>This is the core question our audience is asking: Why hasn't silicon solved the battery cost problem, and how is Coreshell different? Every piece of content answers a part of this question.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Content Pillar</th>
+                        <th>Format & Channels</th>
+                        <th>Primary Owner</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Why Silicon Hasn't Worked (Until Now)</td>
+                        <td>Blog post, LinkedIn article, video explainer</td>
+                        <td>Roger Basu + content team</td>
+                        <td>1x published, monthly social distribution</td>
+                    </tr>
+                    <tr>
+                        <td>How Coreshell Solved the Silicon Problem</td>
+                        <td>Technical deep-dive, LinkedIn thought leadership, podcast interview</td>
+                        <td>Jonathan Tan</td>
+                        <td>Monthly content, ongoing LinkedIn presence</td>
+                    </tr>
+                    <tr>
+                        <td>What This Means for Our Audience (OEMs, Battery Makers, etc.)</td>
+                        <td>Audience-specific content, webinars, case studies</td>
+                        <td>Jonathan Tan + marketing team</td>
+                        <td>Quarterly, updated based on customer feedback</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Stories and Proof</td>
+                        <td>Blog case studies, video testimonials, technical reports</td>
+                        <td>Customer success + marketing</td>
+                        <td>2-3x quarterly as customers are announced</td>
+                    </tr>
+                    <tr>
+                        <td>Industry Perspectives and Expert Voices</td>
+                        <td>Podcast interviews, thought leadership collaborations, roundtable discussions</td>
+                        <td>Jonathan Tan (lead voice)</td>
+                        <td>Monthly and ongoing</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: var(--sp-64);">Channel Strategy and Distribution</h3>
+            <p>Content reaches audiences across multiple formats and platforms. LinkedIn and PR have proven successful in the battery sector. Significant opportunity exists to test new channels where technical decision-makers congregate and to build an SEO/AEO presence around the problems we solve.</p>
+
+            <h4 style="margin-top: var(--sp-48); margin-bottom: var(--sp-32);">Channel Overview</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Channel</th>
+                        <th>Current Status</th>
+                        <th>Strategic Focus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>LinkedIn</strong></td>
+                        <td>Active, underutilized for thought leadership</td>
+                        <td>Jonathan Tan positioning 3-4x weekly. B2B awareness and lead generation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PR & Earned Media</strong></td>
+                        <td>Strong (20+ publications)</td>
+                        <td>Maintain relationships. Strategic customer announcement coordination</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Website & SEO</strong></td>
+                        <td>Ranks for core keywords, moderate organic traffic</td>
+                        <td>Build SEO/AEO presence around silicon anode solutions and battery affordability</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Testing New Channels</strong></td>
+                        <td>X, Reddit, Discord not actively used</td>
+                        <td>Low-lift, high-engagement content. Battery engineers and decision-makers congregate here</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Direct Outreach & Events</strong></td>
+                        <td>Founders engaged in meaningful conversations</td>
+                        <td>Strategic industry events. Speaking opportunities building thought leadership</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-split" style="margin-top: var(--sp-64);">
+                <div class="insight-column">
+                    <h4>What's working</h4>
+                    <ul>
+                        <li>LinkedIn: Proven channel for B2B awareness and thought leadership in tech/manufacturing</li>
+                        <li>PR/Earned Media: 20+ publications show strong storytelling capability and market credibility</li>
+                        <li>Direct outreach: Founders engaged in meaningful OEM and customer conversations</li>
+                        <li>Industry events: Speaking opportunities building thought leadership visibility</li>
+                    </ul>
+                </div>
+                <div class="insight-column">
+                    <h4>Opportunities</h4>
+                    <ul>
+                        <li>Video-first strategy: Create educational content across multiple channels showing how our solution works and why it matters</li>
+                        <li>Testing new channels: X, Reddit, and Discord where battery engineers and decision-makers congregate. Start with low-lift, high-engagement content and scale based on results</li>
+                        <li>SEO/AEO strategy: Own the terminology around silicon anode solutions and battery affordability. Answer Engine Optimization means our content surfaces in AI-powered search results when customers are researching solutions to their problems</li>
+                        <li>Subject matter expert visibility: Consistent, strategic positioning of Jonathan Tan as the trusted voice on coating solutions across all channels</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: var(--sp-64);">Executive Visibility: Quick Win for 2026</h3>
+            <p>Establish Jonathan Tan as the leading voice in coating solutions and next-generation battery technologies. Become a trusted, highly visible voice in the battery sector through consistent, scaled presence across channels.</p>
+            <ul>
+                <li>LinkedIn presence: 2-3 posts weekly on battery technology, cost dynamics, and coating solutions. Use AI tools like Spiral by Every to scale content creation and distribution while maintaining Jonathan's authentic voice and perspective</li>
+                <li>Battery-specific podcasts: Target industry-focused shows, thought leadership interviews, and technical deep-dives where our audience gathers</li>
+                <li>Content scaling: Leverage AI to create variations and extend reach of thought leadership content across multiple channels, increasing frequency without adding manual workload</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FULL WIDTH IMAGE -->
+    <img src="images/third section full width.jpg" alt="Competitive landscape" class="full-width-image">
+
+    <!-- SECTION 5: MARKET & COMPETITIVE -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="centered-section">
+                <h2>Market & Competitive<br>Position</h2>
+                <p style="margin-bottom: var(--sp-64);">Understanding the landscape, competitive advantages,<br>and strategic positioning within the silicon anode market.</p>
+            </div>
+
+            <div class="callout" style="background: white; border: 1px solid #e0e0e0; border-left: 3px solid var(--accent); margin-bottom: var(--sp-64);">
+                <p style="font-weight: 300; margin: 0; font-size: 16px;">The silicon anode market is at an inflection point. Competitors like Amprius, Sila, and Enovix are well-funded and technically sophisticated, but Coreshell has a unique combination of advantages: material simplicity, first-mover status in commercial deployment, supply chain partnership with Ferroglobe, and strong credibility anchors (Tesla advisor, engineering team, government backing). The differentiation is clear and defensible, but messaging must evolve to emphasize why simplicity wins over complexity, and why our path to production is faster and more reliable than competitors using novel nanomaterials.</p>
+            </div>
+
+            <h3 style="margin-top: var(--sp-64);">SWOT Analysis</h3>
+            <div class="swot-grid">
+                <div class="swot-box">
+                    <h4>Strengths</h4>
+                    <ul>
+                        <li>Material simplicity and global sourcing advantage</li>
+                        <li>First-mover in commercial MG-Si deployment</li>
+                        <li>Manufacturing compatibility with existing equipment</li>
+                        <li>Government validation and backing</li>
+                        <li>Strong advisor network (Tesla co-founder, manufacturing veterans)</li>
+                        <li>Supply partnership with Ferroglobe</li>
+                        <li>Proven media momentum (20+ major publications)</li>
+                    </ul>
+                </div>
+                <div class="swot-box">
+                    <h4>Weaknesses</h4>
+                    <ul>
+                        <li>Historical skepticism of MG-Si (previous failures)</li>
+                        <li>Limited commercial proof at scale</li>
+                        <li>Younger company vs. established competitors</li>
+                        <li>Early-stage customer base (concentration risk)</li>
+                        <li>Manufacturing scale-up complexity</li>
+                        <li>Limited thought leadership visibility vs. competitors</li>
+                    </ul>
+                </div>
+                <div class="swot-box">
+                    <h4>Opportunities</h4>
+                    <ul>
+                        <li>Market explosion: EV battery market $200B+ by 2030</li>
+                        <li>First customer announcement as inflection point</li>
+                        <li>Adjacent markets: robotics, storage, aerospace</li>
+                        <li>Government incentives (IRA, CHIPS Act)</li>
+                        <li>Competitor delays or stumbles</li>
+                        <li>Establish executives as industry authorities</li>
+                        <li>Content IP as defensible competitive advantage</li>
+                    </ul>
+                </div>
+                <div class="swot-box">
+                    <h4>Threats</h4>
+                    <ul>
+                        <li>Competitor customer announcements before Coreshell</li>
+                        <li>Solid-state battery emergence as alternative</li>
+                        <li>Graphite cost parity reducing advantage</li>
+                        <li>Manufacturing integration failures</li>
+                        <li>OEM risk aversion and lengthy sales cycles</li>
+                        <li>Patent challenges or competitive workarounds</li>
+                        <li>Tariff policy reversal reducing supply chain angle</li>
+                        <li>Key team departures to competitors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MY APPROACH SECTION -->
+    <section>
+        <div class="container">
+            <div class="centered-section">
+                <h2>This is my approach<br>as a marketer</h2>
+            </div>
+
+            <div class="callout" style="background: white; border: 1px solid #e0e0e0; border-left: 3px solid var(--accent);">
+                <p style="font-weight: 300; margin: 0; font-size: 16px; line-height: 1.8;">I understand how marketing works, and I can make it happen. That's the core value I bring: strategic thinking and execution.</p>
+                <p style="font-weight: 300; margin: var(--sp-24) 0 0 0; font-size: 16px; line-height: 1.8;">I dig into technical details, ask questions three layers deeper than most marketers go, and then translate what I learn into campaigns that sales and customer success teams can get behind. I think faster than I execute, and I execute pretty fast.</p>
+                <p style="font-weight: 300; margin: var(--sp-24) 0 0 0; font-size: 16px; line-height: 1.8;">I'm collaborative and focused on what matters: revenue and qualified pipeline. My KPIs are the company's KPIs. I don't hoard strategy—I share it, explain it, and help everyone understand how their work connects to the bigger picture. I support teammates whether they report to me or not, and I'm always finding ways to improve whatever's gone before.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="centered-section">
+                <h2>Kind words<br>from colleagues</h2>
+            </div>
+
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-text">"Jess possesses the two things that a marketer needs to succeed: a deep and fundamental understanding of how marketing really works, and a comprehensive ability to actually do the hard work of marketing itself. She's a huge delight to work with on a day-to-day basis. She's always on top of things, is always thinking three steps ahead, and always finding ways to improve whatever's gone before."</div>
+                    <div class="testimonial-author">Will Patrick</div>
+                    <div class="testimonial-title">Head of Marketing, Calira</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"Jess is a remarkably talented at getting an organization to 'buy in' to marketing. She leverages data to drive key decisions and simplifies concepts enabling our executive team to forge alignment of initiatives across the business. Like all great leaders, she supports the people around her and helps them achieve their potential even if they aren't her direct reports."</div>
+                    <div class="testimonial-author">Khalid Elawad</div>
+                    <div class="testimonial-title">Director of Product Marketing, Tennr</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"Jess is hands-down the most talented and knowledgeable demand gen marketing leader I've ever met. She's knows what good strategy looks like, how to get everyone on the same page, and just as importantly, how to get stuff done. She's collaborative, plus she's both creative and pragmatic—a rare, winning combination when you need to get impactful work out the door, fast."</div>
+                    <div class="testimonial-author">Annie Maddison</div>
+                    <div class="testimonial-title">Senior Content Marketer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <svg style="width: 150px; height: auto; margin: 0 auto var(--sp-32) auto; display: block;" viewBox="0 0 165 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M53.3812 15.6278C51.9386 20.3132 48.0045 23.2611 42.6265 23.2611C35.9044 23.2611 31.3467 18.5438 31.3467 11.6306C31.3467 4.71735 35.9044 0 42.6265 0C48.0032 0 51.9386 2.94788 53.348 7.63329L47.7745 8.38654C46.889 6.06043 45.0861 4.65223 42.6265 4.65223C39.2494 4.65223 36.9546 7.46986 36.9546 11.6306C36.9546 15.7913 39.2494 18.6089 42.6265 18.6089C45.0849 18.6089 46.9222 17.2007 47.8065 14.8414L53.38 15.6278H53.3812Z" fill="white"/>
+                <path d="M54.1733 14.9066V14.6436C54.1733 9.4999 58.1406 6.29028 62.8619 6.29028C67.5831 6.29028 71.5505 9.50113 71.5505 14.6436V14.9066C71.5505 20.1155 67.5831 23.26 62.8619 23.26C58.1406 23.26 54.1733 20.1155 54.1733 14.9066ZM66.5673 14.9066V14.6436C66.5673 12.0558 64.8616 10.4829 62.8619 10.4829C60.8622 10.4829 59.1565 12.0558 59.1565 14.6436V14.9066C59.1565 17.5276 60.861 19.0673 62.8619 19.0673C64.8628 19.0673 66.5673 17.5276 66.5673 14.9066Z" fill="white"/>
+                <path d="M72.9956 6.61823H77.9148V9.59929C79.0291 7.63321 80.8 6.25696 83.4232 6.29014H83.4564V11.0407H83.4232C80.0129 11.0738 78.1768 12.6135 77.9148 15.7261V22.9342H72.9956V6.61823Z" fill="white"/>
+                <path d="M92.3724 23.26C87.618 23.26 83.9125 20.1155 83.9125 14.9066V14.6436C83.9125 9.4999 87.5847 6.29028 92.274 6.29028C96.9633 6.29028 100.602 9.50113 100.602 14.6436V16.1833H88.897C89.2905 18.1162 90.5363 19.1644 92.4056 19.1644C93.6846 19.1644 94.5701 18.6397 95.1924 17.6247L100.307 18.346C99.0281 21.3603 96.0114 23.26 92.3724 23.26ZM88.8638 13.104H95.6843C95.3239 11.2042 94.1433 10.2212 92.274 10.2212C90.4047 10.2212 89.2241 11.2042 88.8638 13.104Z" fill="white"/>
+                <path d="M108.57 19.6891C109.718 19.6891 110.833 19.2627 110.833 18.2477C110.833 17.6247 110.406 17.1012 109.39 16.9366L106.505 16.4782C103.423 15.9867 101.686 14.2504 101.686 11.6294C101.686 8.35344 104.341 6.28906 108.538 6.28906C112.145 6.28906 114.735 8.05853 115.424 11.0715L110.636 11.5631C110.439 10.6783 109.718 9.8919 108.341 9.8919C107.259 9.8919 106.44 10.3834 106.44 11.235C106.44 11.8567 106.867 12.3163 107.916 12.4797L110.966 12.9381C114.048 13.3964 115.687 15.1008 115.687 17.7869C115.687 21.1944 112.999 23.2575 108.571 23.2575C104.44 23.2575 101.981 21.2914 101.292 18.2453L105.948 17.7537C106.145 18.7687 106.899 19.6866 108.571 19.6866L108.57 19.6891Z" fill="white"/>
+                <path d="M127.108 6.29021C129.731 6.29021 132.847 7.66647 132.847 12.2855V22.933H127.929V13.6618C127.929 11.6637 127.043 10.4841 125.24 10.4841C123.339 10.4841 122.06 11.794 122.06 13.9235V22.933H117.141V0H122.06V9.04149C123.174 7.24007 124.912 6.29021 127.11 6.29021H127.108Z" fill="white"/>
+                <path d="M142.927 23.26C138.173 23.26 134.467 20.1155 134.467 14.9066V14.6436C134.467 9.4999 138.14 6.29028 142.828 6.29028C147.516 6.29028 151.156 9.50113 151.156 14.6436V16.1833H139.451C139.844 18.1162 141.09 19.1644 142.959 19.1644C144.238 19.1644 145.124 18.6397 145.746 17.6247L150.861 18.346C149.582 21.3603 146.565 23.26 142.926 23.26H142.927ZM139.419 13.104H146.239C145.879 11.2042 144.698 10.2212 142.829 10.2212C140.96 10.2212 139.779 11.2042 139.419 13.104Z" fill="white"/>
+                <path d="M157.821 22.933H152.902V0H157.821V22.933Z" fill="white"/>
+                <path d="M165 22.933H160.081V0H165V22.933Z" fill="white"/>
+                <path d="M20.389 22.933H11.4114C5.11847 22.933 0 17.8188 0 11.531C0 5.24328 5.1775 0 11.5405 0H24.9836V4.49125H11.5405C7.65557 4.49125 4.49496 7.64926 4.49496 11.531C4.49496 15.4128 7.59777 18.4406 11.4102 18.4406H20.3878C20.8195 18.4406 21.1712 18.0891 21.1712 17.6578V17.5718C21.1712 17.1405 20.8195 16.7891 20.3878 16.7891H11.5565C8.64556 16.7891 6.27818 14.4236 6.27818 11.5151V11.3307C6.27818 8.42218 8.64679 6.05674 11.5565 6.05674H25.1472V10.548H11.5565C11.1249 10.548 10.7731 10.8994 10.7731 11.3307V11.5151C10.7731 11.9464 11.1249 12.2978 11.5565 12.2978H20.3878C23.2987 12.2978 25.6661 14.6632 25.6661 17.5718V17.6578C25.6661 20.5664 23.2987 22.9318 20.3878 22.9318L20.389 22.933Z" fill="white"/>
+            </svg>
+            <p style="font-size: 14px;">Coreshell Marketing Strategy | 2026</p>
+            <p style="margin-top: var(--sp-24); font-size: 14px;">
+                <a href="mailto:jessicastonish@gmail.com" style="color: white; text-decoration: none;">jessicastonish@gmail.com</a>
+            </p>
+            <p style="font-size: 14px;"><a href="tel:978-886-5635" style="color: white; text-decoration: none;">(978) 886-5635</a></p>
+            <p style="font-size: 12px; color: #aaa; margin-top: var(--sp-32); font-style: italic;">Strategic marketing thinking and opportunity identification for technical B2B companies.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
